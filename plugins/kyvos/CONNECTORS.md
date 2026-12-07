@@ -8,15 +8,16 @@ Plugins are **tool-agnostic** — they describe workflows in terms of categories
  
 | Included servers | Description |
 |-----------------|-------------|
-| Kyvos (mcp-remote via SSE) | Query Kyvos semantic models, list tables/columns, generate and execute Spark SQL |
+| Kyvos (`https://mcp.kyvos.cloud/sse`) | Query the signed-in account's semantic models and execute Spark SQL |
  
 ## Kyvos MCP Server Tools
  
-The Kyvos MCP server exposes the following tools:
+The Kyvos MCP server exposes these tools. Call only the tools the connected server actually lists.
  
-| Tool | Description |
-|------|-------------|
-| `kyvos_list_semantic_models` | List all tables/semantic models available in Kyvos |
-| `kyvos_list_semantic_model_columns` | List all columns for a given table and folder |
-| `kyvos_sql_generation_prompt` | Get the SQL generation prompt for a table (must call before executing SQL) |
-| `kyvos_execute_query` | Execute a Spark SQL query on Kyvos |
+| Tool | When to call |
+|------|----------------|
+| `kyvos_get_aispace` | First. Lists semantic models plus business, querying, and summary context. Pass `folder_name` and `aispace_name` only when the user named them. |
+| `kyvos_get_semantic_model` | Before any SQL. Requires `semantic_model_name` and `folder_name`. Returns columns, `kyvos_query_generation_rules`, `querying_instructions`, and `summary_instructions`. |
+| `kyvos_execute_query` | After the rules above have been applied. Argument: `query` (Spark SQL only). |
+| `kyvos_search_docs` | Only when `kyvos_get_aispace` lists `Search Docs`. |
+| `kyvos_lookup_business_context_graph` | Only when `kyvos_get_aispace` lists `Lookup Business Context Graph`. |

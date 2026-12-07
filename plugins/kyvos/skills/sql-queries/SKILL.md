@@ -15,38 +15,41 @@ This skill enables natural language querying of Kyvos semantic models. It uses t
 
 Identify the correct data source for the user's question.
 
-1. **List Models**: Call `kyvos_list_semantic_models` to see available semantic models.
-2. **Select Model**: Choose the table/folder that best matches the query intent.
+1. **List models**: Call `kyvos_get_aispace`.
+   - Pass `folder_name` and `aispace_name` only when the user named them. Otherwise omit both so the signed-in account's AI Space is used.
+   - Read `semantic_models` (`name`, `folder`, `business_context`) and `context` (`business_context`, `querying_context`, `summary_context`, `tools`).
+2. **Select model**: Choose the semantic model whose business context matches the question.
+3. **Optional tools**: Call a tool only when `context.tools` lists it.
+   - `Search Docs` → `kyvos_search_docs` with the matching `document_name` and the user's question.
+   - `Lookup Business Context Graph` → `kyvos_lookup_business_context_graph` before writing SQL, using the relevant graph name and folder from the AI Space response.
 
-### Step 2: Metadata Retrieval
+### Step 2: Metadata and Query Rules
 
-Gather the necessary context to build the query.
+Call `kyvos_get_semantic_model` with `semantic_model_name` and `folder_name` from the selected model.
 
-1. **Get Columns**: Call `kyvos_list_semantic_model_columns` for the selected model.
-2. **Get Generation Prompt**: Call `kyvos_sql_generation_prompt`.
-   - **Critical**: This tool returns the specific instructions, required syntax, and context for generating the query.
+The response is the only source of truth for the query:
+
+- `columns`: names, types, `field_type`, and `use_aggregate_function` when present
+- `kyvos_query_generation_rules`: Kyvos Spark SQL rules. There is no separate generation-prompt tool.
+- `querying_instructions`: user-defined query rules. Follow these.
+- `summary_instructions`: how to present the result after execution. Follow these.
 
 ### Step 3: Query Generation
 
-Construct the query based *only* on the provided prompt.
-
-- **Input**: User's natural language question + Metadata + Generation Prompt.
-- **Action**: Generate the query string.
-- **Rule**: Strictly follow the instructions and syntax rules provided by `kyvos_sql_generation_prompt`. Do not apply external SQL rules or assumptions.
+Construct the query from the user's question plus the Step 2 response.
 
 ### Step 4: Execution and Results
 
-Run the query and present the data.
-
-1. **Execute**: Call `kyvos_execute_query` with the generated query.
-2. **Analyze**: Review the returned data.
-3. **Present**: Answer the user's original question using the query results.
+1. **Execute**: Call `kyvos_execute_query` with the generated query. Do this only after Step 2.
+2. **Analyze**: Review the returned rows.
+3. **Present**: Answer the question using `summary_instructions` when the model provides them.
 
 ## Best Practices
 
-- **Always use the Prompt**: Never generate a query without first calling `kyvos_sql_generation_prompt`.
-- **Strict Adherence**: The MCP server knows the exact dialect and limitations. Follow its prompt exactly.
-- **Iterative Refinement**: If execution fails, use the error message and the generation prompt to correct the query.
+- Never generate SQL before `kyvos_get_semantic_model` returns `kyvos_query_generation_rules`.
+- Follow those rules exactly. Do not apply outside SQL habits when they conflict with the rules.
+- If execution fails, correct the query from the error and the same rules, then execute again.
+- Do not hardcode a folder, AI Space, or semantic model from another account. Discover them with `kyvos_get_aispace`.
 
 ## Common Use Cases
 
