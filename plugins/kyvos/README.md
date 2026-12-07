@@ -255,7 +255,7 @@ The plugin includes six specialized skills that provide domain expertise for dif
 
 ### sql-queries
 
-Converts natural language questions into accurate Kyvos SQL queries. Discovers available semantic models, retrieves generation instructions, and generates SQL that respects model-specific constraints and business rules. Always calls `kyvos_sql_generation_prompt` before generating queries to ensure accuracy.
+Converts natural language questions into accurate Kyvos SQL queries. Discovers semantic models with `kyvos_get_aispace`, loads columns and `kyvos_query_generation_rules` with `kyvos_get_semantic_model`, then runs the query with `kyvos_execute_query`.
 
 ### anomaly-detector
 

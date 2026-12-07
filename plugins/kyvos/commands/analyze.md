@@ -1,4 +1,5 @@
 ---
+name: analyze
 description: Answer data questions -- from quick lookups to full analyses
 argument-hint: "<question>"
 ---
@@ -32,13 +33,12 @@ Parse the user's question and determine:
 
 **If Kyvos MCP server is connected:**
 
-1. **Discover models**: Call `kyvos_list_semantic_models` to see all available semantic models.
-2. **Select the right model**: Based on the user's question, identify the most relevant table.
-3. **Get columns**: Call `kyvos_list_semantic_model_columns` with the selected table and folder.
-4. **Get generation prompt**: Call `kyvos_sql_generation_prompt` with the table and folder to get generation instructions.
-5. **Generate Query**: Write the query strictly following the instructions from step 4.
-6. **Execute**: Call `kyvos_execute_query` with the generated query.
-7. **Validate**: If the query fails, debug and retry (check column names, table references, syntax).
+1. **Discover models**: Call `kyvos_get_aispace`. Pass `folder_name` and `aispace_name` only if the user named them.
+2. **Select the right model**: Based on the question, pick the semantic model whose business context fits.
+3. **Get columns and rules**: Call `kyvos_get_semantic_model` with that model's name and folder.
+4. **Generate Query**: Write Spark SQL from `columns`, `kyvos_query_generation_rules`, and `querying_instructions`.
+5. **Execute**: Call `kyvos_execute_query` with the generated query.
+6. **Validate**: If the query fails, correct it from the error and the same rules, then retry.
 
 **If no Kyvos connection:**
 
@@ -97,7 +97,7 @@ When a chart would communicate results more effectively than a table:
 
 ## Important Notes for Kyvos
 
-- **Always** call `kyvos_sql_generation_prompt` BEFORE generating the query — it provides critical table-specific instructions.
+- Call `kyvos_get_semantic_model` before generating SQL. Follow its `kyvos_query_generation_rules` and `querying_instructions`.
 - Do not assume any specific SQL dialect unless the prompt explicitly says so.
 - If the user's question is ambiguous, ask for clarification before querying.
 

@@ -14,7 +14,7 @@ description: "[COMPANY] data analysis skill. Provides context for querying Kyvos
 
 ## Query Generation Rules
 
-**CRITICAL**: Always call `kyvos_sql_generation_prompt` before generating any queries. This tool provides the exact syntax, dialect, and rules required by the Kyvos MCP server.
+**CRITICAL**: Always call `kyvos_get_semantic_model` before generating any queries. Follow the returned `kyvos_query_generation_rules` and `querying_instructions`. The dialect is Spark SQL.
 
 Do not assume any specific SQL dialect (e.g., Spark SQL) unless explicitly instructed by the prompt.
 

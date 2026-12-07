@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "kyvos-mcp": {
+      "url": "https://mcp.kyvos.cloud/sse"
+    }
+  }
+}

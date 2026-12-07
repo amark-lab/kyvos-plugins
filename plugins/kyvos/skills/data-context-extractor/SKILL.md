@@ -43,11 +43,9 @@ This skill has two modes:
 
 Leverage the MCP tools to map the technical landscape before engaging stakeholders.
 
-1. **Catalog Enumeration**: Call `kyvos_list_semantic_models` to identify available semantic domains.
+1. **Catalog Enumeration**: Call `kyvos_get_aispace` to identify available semantic models and the AI Space context. Do not assume a folder from another account.
 2. **Target Selection**: Consult with the user to identify the "Core Business Cubes" (e.g., the 20% of cubes that answer 80% of questions).
-3. **Schema Analysis**: Call `kyvos_list_semantic_model_columns` to retrieve the flat structure (measures and dimensions).
-4. **Prompt Intelligence**: Call `kyvos_sql_generation_prompt` for the target cubes.
-   - *Expert Note*: This prompt contains the "ground truth" for SQL generation. Analyze it to understand the cube's specific constraints (e.g., "This cube is pre-aggregated at the Monthly level").
+3. **Schema and Rules**: Call `kyvos_get_semantic_model` with each target model's name and folder. Use `columns` for the measure and dimension map, and `kyvos_query_generation_rules` plus `querying_instructions` as the ground truth for SQL (grain, required filters, aggregation).
 
 
 ### Phase 2: Semantic Enrichment (The Expert Interview)

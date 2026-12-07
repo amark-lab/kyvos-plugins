@@ -1,4 +1,5 @@
 ---
+name: get-data
 description: "Query a Kyvos semantic model using natural language"
 argument-hint: "<your question about the data>"
 ---
@@ -11,19 +12,18 @@ Query your Kyvos semantic models using natural language. This command handles th
 
 ## Workflow
 
-1. **Discover models**: Call `kyvos_list_semantic_models` to see all available semantic models
-2. **Select the right model**: Based on the user's question, identify the most relevant table
-3. **Get columns**: Call `kyvos_list_semantic_model_columns` with the selected table and folder
-4. **Get generation prompt**: Call `kyvos_sql_generation_prompt` with the table and folder to get specific generation instructions
-5. **Generate Query**: Write the query strictly following the instructions from step 4
-6. **Execute**: Call `kyvos_execute_query` with the generated query
-7. **Present results**: Format the results clearly with insights
+1. **Discover models**: Call `kyvos_get_aispace`. Pass `folder_name` and `aispace_name` only if the user named them.
+2. **Select the right model**: Use `semantic_models` and `context.querying_context` to pick the model.
+3. **Get columns and rules**: Call `kyvos_get_semantic_model` with that model's `name` and `folder`.
+4. **Generate Query**: Write Spark SQL using `columns`, `kyvos_query_generation_rules`, and `querying_instructions` from that response.
+5. **Execute**: Call `kyvos_execute_query` with the generated query.
+6. **Present results**: Follow `summary_instructions` from the semantic model when they are present.
 
 ## Important Notes
 
-- **Always** call `kyvos_sql_generation_prompt` BEFORE generating the query.
+- Call `kyvos_get_semantic_model` before generating SQL. Its `kyvos_query_generation_rules` field is the generation prompt. There is no separate prompt tool.
 - Do not assume any specific SQL dialect (e.g., Spark SQL) unless the prompt explicitly says so.
-- Follow the prompt's instructions for syntax, functions, and limitations.
+- Call `kyvos_search_docs` or `kyvos_lookup_business_context_graph` only when `kyvos_get_aispace` lists that tool.
 - If the user's question is ambiguous, ask for clarification before querying.
 
 ## Usage

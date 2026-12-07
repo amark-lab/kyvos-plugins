@@ -63,7 +63,7 @@ Use the Kyvos MCP tools to understand available data:
 
 **Step 2a — Identify relevant models:**
 ```
-Tool: kyvos_list_semantic_models
+Tool: kyvos_get_aispace
 ```
 - Read model names, `business_context`, and `querying_context`
 - Select the model(s) that best match the user's query
@@ -71,7 +71,7 @@ Tool: kyvos_list_semantic_models
 
 **Step 2b — Understand model structure:**
 ```
-Tool: kyvos_list_semantic_model_columns (for selected model)
+Tool: kyvos_get_semantic_model (name and folder from the selected model)
 ```
 - Parse all column metadata: names, descriptions, data types
 - Classify columns into:
@@ -93,7 +93,7 @@ Run targeted sample queries to understand data characteristics BEFORE pattern de
 
 **Step 3a — Temporal coverage check:**
 ```
-Tool: kyvos_sql_generation_prompt → kyvos_execute_query
+Tool: kyvos_get_semantic_model (read kyvos_query_generation_rules) → kyvos_execute_query
 ```
 ```sql
 SELECT MIN(`date`), MAX(`date`), COUNT(DISTINCT `date`)
@@ -359,7 +359,7 @@ Each insight in the dashboard should include:
 
 ## Important Rules
 
-1. **Always use `kyvos_sql_generation_prompt` before `kyvos_execute_query`** — This is required by the MCP server for proper SQL generation
+1. **Call `kyvos_get_semantic_model` and follow `kyvos_query_generation_rules` before `kyvos_execute_query`** — illustrative SQL in this command is not a license to skip those rules
 2. **Respect Spark SQL syntax** — All queries go through Kyvos semantic layer using Spark SQL
 3. **Wrap column names in backticks** — e.g., `` `store name` ``
 4. **Follow querying_context from model metadata** — If the model has specific aggregation rules, obey them
