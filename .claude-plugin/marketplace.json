@@ -5,28 +5,13 @@
     "email": "support@kyvos.io"
   },
   "metadata": {
-    "description": "Official Kyvos plugins for Claude Cowork - enhanced data analysis and SQL query generation for analytics platforms",
-    "homepage": "https://github.com/amark-lab/kyvos-plugins",
-    "repository": "https://github.com/amark-lab/kyvos-plugins"
+    "description": "Kyvos data analysis plugins for Claude: natural-language SQL, semantic models, and business intelligence workflows"
   },
   "plugins": [
     {
       "name": "kyvos",
       "source": "./plugins/kyvos",
-      "version": "1.1.0",
-      "description": "Data analysis plugin customized for Kyvos analytics platform with SQL query generation, semantic models, and business intelligence workflows",
-      "author": {
-        "name": "Kyvos Team",
-        "email": "support@kyvos.io"
-      },
-      "keywords": [
-        "data-analysis",
-        "sql",
-        "analytics",
-        "business-intelligence",
-        "kyvos",
-        "semantic-models"
-      ]
+      "description": "Data analysis plugin for the Kyvos analytics platform with SQL query generation, semantic models, and business intelligence workflows"
     }
   ]
 }
