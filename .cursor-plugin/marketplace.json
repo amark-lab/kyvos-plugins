@@ -5,8 +5,7 @@
     "email": "support@kyvos.io"
   },
   "metadata": {
-    "description": "Kyvos data analysis plugins for Cursor: natural-language SQL, semantic models, and business intelligence workflows",
-    "pluginRoot": "plugins"
+    "description": "Kyvos data analysis plugins for Cursor: natural-language SQL, semantic models, and business intelligence workflows"
   },
   "plugins": [
     {
