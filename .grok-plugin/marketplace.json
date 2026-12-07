@@ -8,20 +8,11 @@
   "plugins": [
     {
       "name": "kyvos",
-      "description": "Data analysis plugin for the Kyvos analytics platform with SQL query generation, semantic models, and business intelligence workflows",
       "source": {
         "type": "local",
         "path": "./plugins/kyvos"
       },
-      "homepage": "https://github.com/amark-lab/kyvos-plugins",
-      "keywords": [
-        "data-analysis",
-        "sql",
-        "analytics",
-        "business-intelligence",
-        "kyvos",
-        "semantic-models"
-      ]
+      "description": "Data analysis plugin for the Kyvos analytics platform with SQL query generation, semantic models, and business intelligence workflows"
     }
   ]
 }
