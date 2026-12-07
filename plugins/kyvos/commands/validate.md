@@ -1,4 +1,5 @@
 ---
+name: validate
 description: QA an analysis before sharing -- methodology, accuracy, and bias checks
 argument-hint: "<analysis to review>"
 ---
