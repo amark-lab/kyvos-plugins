@@ -13,21 +13,7 @@
     {
       "name": "kyvos",
       "source": "plugins/kyvos",
-      "version": "1.1.0",
-      "description": "Data analysis plugin for the Kyvos analytics platform with SQL query generation, semantic models, and business intelligence workflows",
-      "author": {
-        "name": "Kyvos Team",
-        "email": "support@kyvos.io"
-      },
-      "license": "Apache-2.0",
-      "keywords": [
-        "data-analysis",
-        "sql",
-        "analytics",
-        "business-intelligence",
-        "kyvos",
-        "semantic-models"
-      ]
+      "description": "Data analysis plugin for the Kyvos analytics platform with SQL query generation, semantic models, and business intelligence workflows"
     }
   ]
 }
