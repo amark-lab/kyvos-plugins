@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "kyvos",
-      "source": "./plugins/kyvos",
+      "source": "plugins/kyvos",
       "description": "Data analysis plugin for the Kyvos analytics platform with SQL query generation, semantic models, and business intelligence workflows"
     }
   ]

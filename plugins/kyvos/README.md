@@ -20,6 +20,27 @@ This plugin transforms Claude into a data analyst that works directly with your 
 - Kyvos MCP server connection (provides access to your semantic models)
 
 
+## Installation
+
+**Claude Code**, and Grok Build, which imports Claude Code plugins when it starts:
+
+```bash
+claude plugin marketplace add amark-lab/kyvos-plugins
+claude plugin install kyvos@kyvos-plugins
+```
+
+Restart Grok Build after installing so it picks up the plugin.
+
+**Cursor or Grok Build, as a local plugin:** copy this folder to `~/.cursor/plugins/local/kyvos/` and restart the app.
+
+**Grok CLI:**
+
+```bash
+grok plugin marketplace add amark-lab/kyvos-plugins
+grok plugin install amark-lab/kyvos-plugins#plugins/kyvos --trust
+```
+
+
 ## Commands
 
 | Command | Description |
@@ -198,20 +219,19 @@ Claude: [Reviews methodology] → [Spot-checks calculations]
 
 ## Connecting Kyvos
 
-This plugin requires a Kyvos MCP server connection. Configure your Kyvos connection in Claude Code settings or `.mcp.json`:
+The plugin ships its Kyvos MCP connection in `mcp.json`, so installing it sets up the `kyvos-mcp` server for you:
 
 ```json
 {
   "mcpServers": {
     "kyvos-mcp": {
-      "type":"http",
-      "url":"<your-kyvos-mcp-server-url>"
+      "url": "https://mcp.kyvos.cloud/sse"
     }
   }
 }
 ```
 
-Once connected, the plugin can access all your Kyvos semantic models and their business context.
+To use a different Kyvos server, change `url` in `mcp.json`. Once connected, the plugin can access all your Kyvos semantic models and their business context.
 
 ## Tips for Best Results
 
