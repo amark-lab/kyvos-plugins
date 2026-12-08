@@ -16,6 +16,7 @@
     "kyvos",
     "semantic-models"
   ],
+  "mcpServers": "./mcp.json",
   "variables": {
     "type": "object",
     "properties": {

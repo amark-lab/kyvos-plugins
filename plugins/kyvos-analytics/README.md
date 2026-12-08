@@ -31,12 +31,9 @@ claude plugin marketplace add amark-lab/kyvos-plugins
 claude plugin install kyvos-analytics@kyvos-marketplace
 ```
 
-**Grok Build** uses the Claude manifests in `.claude-plugin/`. Restart Grok after installing so it picks the plugin up.
+**Grok Build desktop** reads the same Cursor files (`.cursor-plugin/` and `mcp.json`). Add this repository as a marketplace in Grok Build, enable **kyvos-analytics**, and fill in the three Kyvos fields when asked. Restart Grok after installing so it picks the plugin up.
 
-```bash
-grok plugin marketplace add amark-lab/kyvos-plugins
-grok plugin install amark-lab/kyvos-plugins#plugins/kyvos-analytics --trust
-```
+The `grok` terminal CLI reads `.claude-plugin/` and `.mcp.json` instead and does not fill `${user_config.*}`, so use the desktop app.
 
 
 ## Using the Plugin
