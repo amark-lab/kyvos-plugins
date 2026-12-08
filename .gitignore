@@ -46,4 +46,3 @@ node_modules/
 # Environment files with secrets
 .env
 .env.local
-.mcp.json

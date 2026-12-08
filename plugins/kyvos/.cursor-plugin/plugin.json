@@ -1,5 +1,6 @@
 {
   "name": "kyvos",
+  "displayName": "Kyvos",
   "version": "1.1.0",
   "description": "Connect to Kyvos semantic models for AI-powered data querying, anomaly detection, and analytics. Query data using natural language, detect outliers, and explore datasets through Kyvos semantic layers.",
   "author": {
@@ -16,5 +17,30 @@
     "business-intelligence",
     "kyvos",
     "semantic-models"
-  ]
+  ],
+  "variables": {
+    "type": "object",
+    "properties": {
+      "KYVOS_MCP_URL": {
+        "type": "string",
+        "title": "Kyvos MCP Server URL",
+        "description": "URL of your Kyvos MCP server, e.g. `https://<your-kyvos-domain>/mcp`."
+      },
+      "KYVOS_FOLDER_NAME": {
+        "type": "string",
+        "title": "Kyvos Folder Name",
+        "description": "Kyvos folder that holds your AI Space, e.g. `Quick Commerce`. Sent as the `Kyvos-Folder-Name` header."
+      },
+      "KYVOS_ENTITY_NAME": {
+        "type": "string",
+        "title": "Kyvos AI Space Name",
+        "description": "Name of the AI Space to use, e.g. `Quick Commerce Space`. Sent as the `Kyvos-Entity-Name` header."
+      }
+    },
+    "required": [
+      "KYVOS_MCP_URL",
+      "KYVOS_FOLDER_NAME",
+      "KYVOS_ENTITY_NAME"
+    ]
+  }
 }

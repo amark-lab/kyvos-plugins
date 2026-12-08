@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "kyvos-mcp": {
+      "type": "http",
+      "url": "${user_config.kyvos_mcp_url}",
+      "headers": {
+        "Kyvos-Folder-Name": "${user_config.kyvos_folder_name}",
+        "Kyvos-Entity-Name": "${user_config.kyvos_entity_name}"
+      }
+    }
+  }
+}

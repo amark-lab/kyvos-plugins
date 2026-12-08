@@ -8,7 +8,7 @@ Plugins are **tool-agnostic** — they describe workflows in terms of categories
  
 | Included servers | Description |
 |-----------------|-------------|
-| Kyvos (`https://mcp.kyvos.cloud/sse`) | Query the signed-in account's semantic models and execute Spark SQL |
+| Kyvos (URL entered at import, with folder and AI Space name sent as headers) | Query the configured AI Space's semantic models and execute Spark SQL |
  
 ## Kyvos MCP Server Tools
  

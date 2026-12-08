@@ -7,6 +7,47 @@ description: Build self-contained interactive HTML dashboards with Chart.js, dro
 
 Patterns and techniques for building self-contained HTML/JS dashboards with Chart.js, filters, interactivity, and professional styling.
 
+## Workflow
+
+### 1. Understand the Requirements
+
+- **Purpose**: Executive overview, operational monitoring, deep-dive analysis, team reporting
+- **Audience**: Who will use the dashboard?
+- **Key metrics**: Which numbers matter most?
+- **Dimensions**: What should users filter or slice by?
+- **Data source**: Kyvos semantic model, pasted data, CSV file, or sample data
+
+### 2. Gather the Data
+
+- **Kyvos connected**: Query through the `sql-queries` skill, then embed the results as JSON in the HTML.
+- **Pasted or uploaded data**: Parse and clean it, then embed it as JSON.
+- **Description only**: Create a realistic sample dataset that matches the described schema, label the dashboard as sample data, and explain how to swap in real data.
+
+### 3. Lay Out the Dashboard
+
+```
+┌──────────────────────────────────────────────────┐
+│  Dashboard Title                    [Filters ▼]  │
+├────────────┬────────────┬────────────┬───────────┤
+│  KPI Card  │  KPI Card  │  KPI Card  │ KPI Card  │
+├────────────┴────────────┼────────────┴───────────┤
+│    Primary Chart        │   Secondary Chart      │
+├─────────────────────────┴────────────────────────┤
+│    Detail Table (sortable, scrollable)           │
+└──────────────────────────────────────────────────┘
+```
+
+- 2-4 KPI cards for headline numbers
+- 1-3 charts for trends and breakdowns
+- Optional detail table for drill-down
+- Filters in the header, or a sidebar when there are many
+
+### 4. Build, Save, and Open
+
+Build a single HTML file from the patterns below, with all data embedded so it works offline. Save it with a descriptive name (e.g., `sales_dashboard.html`), open it in the browser, confirm it renders, and tell the user how to update the data or styling.
+
+Dashboards are point-in-time snapshots: the data is embedded at creation time. Users can ask for dark mode, presentation mode, or brand colors.
+
 ## HTML/JS Dashboard Patterns
 
 ### Base Template

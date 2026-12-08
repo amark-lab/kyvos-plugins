@@ -7,6 +7,14 @@ description: Create effective data visualizations with Python (matplotlib, seabo
 
 Chart selection guidance, Python visualization code patterns, design principles, and accessibility considerations for creating effective data visualizations.
 
+## Workflow
+
+1. **Understand the request**: data source, chart type (requested or to recommend), purpose (exploration, presentation, report), and audience.
+2. **Get the data**: query Kyvos through the `sql-queries` skill, parse pasted or uploaded data into a pandas DataFrame, or reuse data from earlier in the conversation. Clean types and nulls.
+3. **Pick the chart**: use the Chart Selection Guide below. If the user did not name a chart type, say briefly why you chose it.
+4. **Generate it**: matplotlib + seaborn by default; plotly when the user asks for interactivity. Use "presentation" styling (larger fonts, higher contrast) when asked.
+5. **Save and present**: save as a PNG with a descriptive name, show it, give the code so the user can modify it, and suggest variations (another chart type, grouping, or time range).
+
 ## Chart Selection Guide
 
 ### Choose by Data Relationship

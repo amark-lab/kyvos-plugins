@@ -1,12 +1,10 @@
 ---
 name: discover
-description: >
-  Unsupervised discovery engine that scans data for interesting, non-obvious patterns analysts wouldn't think to look for.
-  Combines semantic model understanding with targeted data sampling to surface hidden insights with dynamic visualizations.
-  Trigger: /discover or phrases like "surprise me", "show me something interesting", "what am I missing", "find hidden patterns".
+description: Unsupervised discovery engine that scans Kyvos semantic models for interesting, non-obvious patterns analysts wouldn't think to look for, then presents validated insights with matched visualizations. Use when the user says "surprise me", "show me something interesting", "what am I missing", "find hidden patterns", or "discover something unexpected" about their data.
+argument-hint: "[focus area, time range, or semantic model]"
 ---
 
-# /discover — Unsupervised Data Discovery Engine
+# Discover - Unsupervised Data Discovery Engine
 
 Scan data for interesting, non-obvious patterns that analysts wouldn't think to look for. Combine semantic model metadata with targeted data sampling to surface hidden insights and present them with compelling visualizations.
 
@@ -16,7 +14,6 @@ Scan data for interesting, non-obvious patterns that analysts wouldn't think to 
 
 Activate this skill when the user says any of the following (or similar):
 
-- `/discover`
 - "Show me something interesting in [data/model]"
 - "What am I missing in [area] last [period]?"
 - "Find patterns I wouldn't think to look for"
@@ -29,7 +26,7 @@ Activate this skill when the user says any of the following (or similar):
 ## Input Parameters
 
 ### Required
-- A natural language request or the `/discover` command
+- A natural language request
 
 ### Optional (extract from user message if present)
 | Parameter | Description | Examples |
@@ -359,7 +356,7 @@ Each insight in the dashboard should include:
 
 ## Important Rules
 
-1. **Call `kyvos_get_semantic_model` and follow `kyvos_query_generation_rules` before `kyvos_execute_query`** — illustrative SQL in this command is not a license to skip those rules
+1. **Call `kyvos_get_semantic_model` and follow `kyvos_query_generation_rules` before `kyvos_execute_query`** — illustrative SQL in this skill is not a license to skip those rules
 2. **Respect Spark SQL syntax** — All queries go through Kyvos semantic layer using Spark SQL
 3. **Wrap column names in backticks** — e.g., `` `store name` ``
 4. **Follow querying_context from model metadata** — If the model has specific aggregation rules, obey them

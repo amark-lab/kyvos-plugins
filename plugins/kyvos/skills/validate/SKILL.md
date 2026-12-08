@@ -1,20 +1,16 @@
 ---
 name: validate
-description: QA an analysis before sharing -- methodology, accuracy, and bias checks
+description: QA an analysis before it is shared, checking methodology, calculations, visualizations, and bias, and return a confidence rating (ready to share, share with caveats, needs revision). Use when the user asks to review, sanity-check, or validate an analysis, report, SQL query and results, or chart before sending it to stakeholders.
 argument-hint: "<analysis to review>"
 ---
 
-# /validate - Validate Analysis Before Sharing
+# Validate - Review an Analysis Before Sharing
 
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../CONNECTORS.md).
+> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
 
 Review an analysis for accuracy, methodology, and potential biases before sharing with stakeholders. Generates a confidence assessment and improvement suggestions.
 
-## Usage
-
-```
-/validate <analysis to review>
-```
+## Inputs
 
 The analysis can be:
 - A document or report in the conversation
@@ -69,7 +65,7 @@ Systematically review for:
 
 ### 3. Verify Calculations and Aggregations
 
-Where possible, spot-check:
+Where possible, spot-check. If the analysis came from a Kyvos semantic model, re-run key numbers through the `sql-queries` skill.
 
 - Recalculate a few key numbers independently
 - Verify that subtotals sum to totals
@@ -148,21 +144,13 @@ Rate the analysis on a 3-level scale:
 
 ## Examples
 
-```
-/validate Review this quarterly revenue analysis before I send it to the exec team: [analysis]
-```
-
-```
-/validate Check my churn analysis -- I'm comparing Q4 churn rates to Q3 but Q4 has a shorter measurement window
-```
-
-```
-/validate Here's a SQL query and its results for our conversion funnel. Does the logic look right? [query + results]
-```
+- "Review this quarterly revenue analysis before I send it to the exec team: [analysis]"
+- "Check my churn analysis. I'm comparing Q4 churn rates to Q3 but Q4 has a shorter measurement window."
+- "Here's a SQL query and its results for our conversion funnel. Does the logic look right? [query + results]"
 
 ## Tips
 
-- Run /validate before any high-stakes presentation or decision
+- Validate before any high-stakes presentation or decision
 - Even quick analyses benefit from a sanity check -- it takes a minute and can save your credibility
 - If the validation finds issues, fix them and re-validate
 - Share the validation output alongside your analysis to build stakeholder confidence

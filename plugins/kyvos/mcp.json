@@ -1,7 +1,11 @@
 {
   "mcpServers": {
     "kyvos-mcp": {
-      "url": "https://mcp.kyvos.cloud/sse"
+      "url": "${KYVOS_MCP_URL}",
+      "headers": {
+        "Kyvos-Folder-Name": "${KYVOS_FOLDER_NAME}",
+        "Kyvos-Entity-Name": "${KYVOS_ENTITY_NAME}"
+      }
     }
   }
 }
