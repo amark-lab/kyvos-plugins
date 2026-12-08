@@ -1,11 +1,11 @@
 # Kyvos Plugin
 
-A specialized plugin for [Cowork](https://claude.com/product/cowork) that connects directly to Kyvos semantic models. Query your business data using natural language, create visualizations, build dashboards, and validate analyses—all powered by Kyvos's semantic layer.
+A data analysis plugin for Cursor, Claude, and Grok Build. It connects directly to Kyvos semantic models so you can query business data in natural language, create visualizations, build dashboards, and validate analyses.
 
 
 ## What It Does
 
-This plugin transforms Claude into a data analyst that works directly with your Kyvos semantic models. It understands your business context, queries the right data, and delivers insights without requiring you to write SQL or navigate complex data structures.
+This plugin turns the agent into a data analyst that works directly with your Kyvos semantic models. It understands your business context, queries the right data, and delivers insights without requiring you to write SQL or navigate complex data structures.
 
 ### Key Capabilities
 
@@ -22,18 +22,16 @@ This plugin transforms Claude into a data analyst that works directly with your 
 
 ## Installation
 
-**Claude Code**, and Grok Build, which imports Claude Code plugins when it starts:
+**Cursor.** Add this repository as a marketplace. Cursor reads `.cursor-plugin/marketplace.json`, then enable **kyvos**. For a local copy without a marketplace, copy `plugins/kyvos` to `~/.cursor/plugins/local/kyvos/` and restart Cursor.
+
+**Claude Code:**
 
 ```bash
 claude plugin marketplace add amark-lab/kyvos-plugins
 claude plugin install kyvos@kyvos-plugins
 ```
 
-Restart Grok Build after installing so it picks up the plugin.
-
-**Cursor or Grok Build, as a local plugin:** copy this folder to `~/.cursor/plugins/local/kyvos/` and restart the app.
-
-**Grok CLI:**
+**Grok Build** uses the Claude manifests in `.claude-plugin/`. Restart Grok after installing so it picks the plugin up.
 
 ```bash
 grok plugin marketplace add amark-lab/kyvos-plugins
@@ -41,16 +39,18 @@ grok plugin install amark-lab/kyvos-plugins#plugins/kyvos --trust
 ```
 
 
-## Commands
+## Using the Plugin
 
-| Command | Description |
-|---------|-------------|
-| `/get-data` | Query Kyvos semantic models using natural language |
-| `/analyze` | Answer data questions from quick lookups to comprehensive analyses |
-| `/create-viz` | Generate quality visualizations |
-| `/build-dashboard` | Build interactive HTML dashboards with charts and filters |
-| `/validate` | QA an analysis before sharing—methodology, accuracy, and bias checks |
-| `/discover` | Unsupervised discovery engine that scans data for interesting, non-obvious patterns analysts wouldn't think to look for |
+Everything ships as skills. Ask in plain language and the agent picks the matching skill, or call one by name: in Claude Code, `/kyvos:<skill>` (for example `/kyvos:analyze`).
+
+| Task | Skill |
+|------|-------|
+| Query Kyvos semantic models in natural language | `sql-queries` |
+| Answer data questions, from quick lookups to formal reports | `analyze` |
+| Find non-obvious patterns you didn't think to ask about | `discover` |
+| Create publication-quality charts | `data-visualization` |
+| Build interactive HTML dashboards with charts and filters | `interactive-dashboard-builder` |
+| QA an analysis before sharing: methodology, accuracy, and bias | `validate` |
 
 ## How It Works
 
@@ -67,33 +67,33 @@ When you ask a data question, the plugin:
 
 This workflow ensures queries are correct, efficient, and aligned with your business definitions.
 
-## Command Details
+## Workflow Skills
 
-### `/get-data` - Query Semantic Models
+### `sql-queries` - Query Semantic Models
 
 Query your Kyvos semantic models using natural language. The plugin handles model discovery, SQL generation according to Kyvos specifications, and query execution.
 
-**Usage:**
+**Example prompts:**
 ```
-/get-data What were the top 10 products by total sales last quarter?
-/get-data Show me monthly revenue trends for 2024
-/get-data Which regions had the highest growth rate year-over-year?
+What were the top 10 products by total sales last quarter?
+Show me monthly revenue trends for 2024
+Which regions had the highest growth rate year-over-year?
 ```
 
 **What makes it special:**
-- Always calls `kyvos_sql_generation_prompt` before generating queries to get Kyvos-specific instructions
+- Calls `kyvos_get_semantic_model` before generating queries and follows the returned `kyvos_query_generation_rules`
 - Follows Kyvos syntax requirements and limitations exactly
 - Respects business logic and calculation rules defined in your semantic models
 
-### `/analyze` - Comprehensive Data Analysis
+### `analyze` - Comprehensive Data Analysis
 
 Answer any data question, from simple lookups to formal reports. Integrates with Kyvos to query semantic models and deliver insights with proper validation.
 
-**Usage:**
+**Example prompts:**
 ```
-/analyze How many new users signed up in December?
-/analyze What's driving the drop in conversion rate?
-/analyze Prepare a quarterly business review of our subscription metrics
+How many new users signed up in December?
+What's driving the drop in conversion rate?
+Prepare a quarterly business review of our subscription metrics
 ```
 
 **Analysis levels:**
@@ -101,15 +101,15 @@ Answer any data question, from simple lookups to formal reports. Integrates with
 - **Full analysis**: Multi-dimensional exploration with trends and comparisons
 - **Formal report**: Comprehensive investigation with methodology, caveats, and recommendations
 
-### `/create-viz` - Publication-Quality Visualizations
+### `data-visualization` - Publication-Quality Visualizations
 
 Create professional data visualizations. Generates charts from query results or uploaded data with best practices for clarity and design.
 
-**Usage:**
+**Example prompts:**
 ```
-/create-viz Show monthly revenue for the last 12 months as a line chart
-/create-viz Create a horizontal bar chart ranking products by NPS score
-/create-viz Query orders table and create a heatmap of volume by day and hour
+Show monthly revenue for the last 12 months as a line chart
+Create a horizontal bar chart ranking products by NPS score
+Query orders table and create a heatmap of volume by day and hour
 ```
 
 **Features:**
@@ -118,15 +118,15 @@ Create professional data visualizations. Generates charts from query results or 
 - Formatted numbers (currency, percentages, abbreviated large numbers)
 - Clean, publication-ready output
 
-### `/build-dashboard` - Interactive HTML Dashboards
+### `interactive-dashboard-builder` - Interactive HTML Dashboards
 
 Build self-contained interactive dashboards that open directly in a browser. No server or dependencies required—everything embedded in a single HTML file.
 
-**Usage:**
+**Example prompts:**
 ```
-/build-dashboard Monthly sales dashboard with revenue trend, top products, and regional breakdown
-/build-dashboard Support ticket dashboard showing volume by priority and response times
-/build-dashboard Executive overview with MRR, churn, new customers, and NPS
+Monthly sales dashboard with revenue trend, top products, and regional breakdown
+Support ticket dashboard showing volume by priority and response times
+Executive overview with MRR, churn, new customers, and NPS
 ```
 
 **Dashboard components:**
@@ -136,15 +136,15 @@ Build self-contained interactive dashboards that open directly in a browser. No 
 - Dropdown filters that update all components
 - Professional styling with responsive layout
 
-### `/validate` - Pre-Share Quality Assurance
+### `validate` - Pre-Share Quality Assurance
 
 Review an analysis for accuracy, methodology, and potential biases before sharing with stakeholders. Generates a confidence assessment and improvement suggestions.
 
-**Usage:**
+**Example prompts:**
 ```
-/validate Review this quarterly revenue analysis before I send it to the exec team
-/validate Check my churn analysis—Q4 has a shorter measurement window than Q3
-/validate Does this SQL query logic look correct for our conversion funnel?
+Review this quarterly revenue analysis before I send it to the exec team
+Check my churn analysis—Q4 has a shorter measurement window than Q3
+Does this SQL query logic look correct for our conversion funnel?
 ```
 
 **Validation checks:**
@@ -154,16 +154,16 @@ Review an analysis for accuracy, methodology, and potential biases before sharin
 - Visualization accuracy and clarity
 - Three-level confidence assessment: Ready to share | Share with caveats | Needs revision
 
-### `/discover` - Unsupervised Data Discovery Engine
+### `discover` - Unsupervised Data Discovery Engine
 
 Scan your Kyvos semantic models for interesting, non-obvious patterns that analysts wouldn't think to look for. The plugin combines semantic model understanding with targeted data sampling to surface hidden insights and present them with dynamic visualizations.
 
-**Usage:**
+**Example prompts:**
 ```
-/discover surprise me with insights from Quick Commerce data
-/discover what am I missing in customer behavior last quarter?
-/discover show me something interesting in sales data
-/discover find hidden patterns in product performance
+surprise me with insights from Quick Commerce data
+what am I missing in customer behavior last quarter?
+show me something interesting in sales data
+find hidden patterns in product performance
 ```
 
 **What makes it special:**
@@ -178,7 +178,7 @@ Scan your Kyvos semantic models for interesting, non-obvious patterns that analy
 ### Quick Data Lookup
 
 ```
-You: /get-data What was our total revenue last month?
+You: What was our total revenue last month?
 
 Claude: [Discovers Kyvos models] → [Selects Sales cube] → [Gets generation rules]
        → [Generates and executes query] → "$2.4M in January 2025, up 12% from December"
@@ -187,7 +187,7 @@ Claude: [Discovers Kyvos models] → [Selects Sales cube] → [Gets generation r
 ### Comprehensive Analysis
 
 ```
-You: /analyze Why did our conversion rate drop in Q4?
+You: Why did our conversion rate drop in Q4?
 
 Claude: [Queries conversion funnel data] → [Breaks down by segment and channel]
        → [Identifies pattern: mobile web conversion declined 8pp]
@@ -198,7 +198,7 @@ Claude: [Queries conversion funnel data] → [Breaks down by segment and channel
 ### Dashboard Creation
 
 ```
-You: /build-dashboard Create an executive sales dashboard
+You: Create an executive sales dashboard
 
 Claude: [Queries revenue, pipeline, and win rate data from Kyvos]
        → [Generates HTML with embedded data and Chart.js]
@@ -209,7 +209,7 @@ Claude: [Queries revenue, pipeline, and win rate data from Kyvos]
 ### Pre-Presentation Validation
 
 ```
-You: /validate [shares analysis document]
+You: [shares analysis document]
 
 Claude: [Reviews methodology] → [Spot-checks calculations]
        → [Flags potential issue: "Churn denominator excludes trial users—
@@ -219,19 +219,15 @@ Claude: [Reviews methodology] → [Spot-checks calculations]
 
 ## Connecting Kyvos
 
-The plugin ships its Kyvos MCP connection in `mcp.json`, so installing it sets up the `kyvos-mcp` server for you:
+When you import the plugin, the host asks for three values:
 
-```json
-{
-  "mcpServers": {
-    "kyvos-mcp": {
-      "url": "https://mcp.kyvos.cloud/sse"
-    }
-  }
-}
-```
+| Field | Example | Used as |
+|-------|---------|---------|
+| Kyvos MCP Server URL | `https://<your-kyvos-domain>/mcp` | Server address |
+| Kyvos Folder Name | `Quick Commerce` | `Kyvos-Folder-Name` header |
+| Kyvos AI Space Name | `Quick Commerce Space` | `Kyvos-Entity-Name` header |
 
-To use a different Kyvos server, change `url` in `mcp.json`. Once connected, the plugin can access all your Kyvos semantic models and their business context.
+The plugin connects over HTTP directly, with no `npx` or Node.js needed. Cursor reads `mcp.json` and fills it from the `variables` in `.cursor-plugin/plugin.json`. Claude Code reads `.mcp.json` and fills it from the `userConfig` in `.claude-plugin/plugin.json`. Sign in when the host asks. The plugin ships no user, folder, or token of its own.
 
 ## Tips for Best Results
 
@@ -256,16 +252,19 @@ To use a different Kyvos server, change `url` in `mcp.json`. Once connected, the
 - Request specific color schemes to match your brand
 
 **For validation:**
-- Run `/validate` before any high-stakes presentation
+- Run the `validate` skill before any high-stakes presentation
 - Even quick analyses benefit from a methodology check
 - Validation output can be shared alongside your analysis to build stakeholder confidence
 
 ## Skills
 
-The plugin includes six specialized skills that provide domain expertise for different aspects of data analysis:
+Every skill in the plugin:
 
 | Skill | Description |
 |-------|-------------|
+| `analyze` | End-to-end answers to data questions, from quick lookups to formal reports |
+| `discover` | Unsupervised scan of semantic models for non-obvious, validated insights |
+| `validate` | Pre-share QA of an analysis with a three-level confidence rating |
 | `sql-queries` | Natural language to SQL query generation for Kyvos semantic models |
 | `anomaly-detector` | Statistical anomaly and outlier detection across multiple methods |
 | `data-visualization` | Chart selection, visualization patterns, and design principles |
