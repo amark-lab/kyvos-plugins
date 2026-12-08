@@ -1,5 +1,5 @@
 {
-  "name": "kyvos-plugins",
+  "name": "kyvos-marketplace",
   "description": "Kyvos data analysis plugins for Claude and Grok: natural-language SQL, semantic models, and business intelligence workflows",
   "owner": {
     "name": "Kyvos Team",
@@ -7,8 +7,8 @@
   },
   "plugins": [
     {
-      "name": "kyvos",
-      "source": "./plugins/kyvos",
+      "name": "kyvos-analytics",
+      "source": "./plugins/kyvos-analytics",
       "description": "Data analysis plugin for the Kyvos analytics platform with SQL query generation, semantic models, and business intelligence workflows"
     }
   ]
