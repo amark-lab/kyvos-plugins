@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "kyvos-mcp": {
+    "kyvos": {
       "type": "http",
       "url": "${user_config.kyvos_mcp_url}",
       "headers": {

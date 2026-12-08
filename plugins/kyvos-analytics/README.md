@@ -22,26 +22,26 @@ This plugin turns the agent into a data analyst that works directly with your Ky
 
 ## Installation
 
-**Cursor.** Add this repository as a marketplace. Cursor reads `.cursor-plugin/marketplace.json`, then enable **kyvos**. For a local copy without a marketplace, copy `plugins/kyvos` to `~/.cursor/plugins/local/kyvos/` and restart Cursor.
+**Cursor.** Add this repository as a marketplace. Cursor reads `.cursor-plugin/marketplace.json`, then enable **kyvos-analytics**. For a local copy without a marketplace, copy `plugins/kyvos-analytics` to `~/.cursor/plugins/local/kyvos-analytics/` and restart Cursor.
 
 **Claude Code:**
 
 ```bash
 claude plugin marketplace add amark-lab/kyvos-plugins
-claude plugin install kyvos@kyvos-plugins
+claude plugin install kyvos-analytics@kyvos-marketplace
 ```
 
 **Grok Build** uses the Claude manifests in `.claude-plugin/`. Restart Grok after installing so it picks the plugin up.
 
 ```bash
 grok plugin marketplace add amark-lab/kyvos-plugins
-grok plugin install amark-lab/kyvos-plugins#plugins/kyvos --trust
+grok plugin install amark-lab/kyvos-plugins#plugins/kyvos-analytics --trust
 ```
 
 
 ## Using the Plugin
 
-Everything ships as skills. Ask in plain language and the agent picks the matching skill, or call one by name: in Claude Code, `/kyvos:<skill>` (for example `/kyvos:analyze`).
+Everything ships as skills. Ask in plain language and the agent picks the matching skill, or call one by name: in Claude Code, `/kyvos-analytics:<skill>` (for example `/kyvos-analytics:analyze`).
 
 | Task | Skill |
 |------|-------|

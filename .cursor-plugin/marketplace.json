@@ -1,5 +1,5 @@
 {
-  "name": "kyvos-plugins",
+  "name": "kyvos-marketplace",
   "owner": {
     "name": "Kyvos Team",
     "email": "support@kyvos.io"
@@ -9,8 +9,8 @@
   },
   "plugins": [
     {
-      "name": "kyvos",
-      "source": "plugins/kyvos",
+      "name": "kyvos-analytics",
+      "source": "plugins/kyvos-analytics",
       "description": "Data analysis plugin for the Kyvos analytics platform with SQL query generation, semantic models, and business intelligence workflows"
     }
   ]
